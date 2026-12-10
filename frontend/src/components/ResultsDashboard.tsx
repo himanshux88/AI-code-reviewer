@@ -152,12 +152,12 @@ export default function ResultsDashboard({ state, onReset, startTimeMs }: Result
           </motion.div>
         )}
         {activeTab === "Overview" && (
-          <motion.div key="overview" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="grid grid-cols-1 lg:grid-cols-4 gap-4 min-w-0">
-            <div className="lg:col-span-1 min-w-0 flex flex-col gap-4">
+          <motion.div key="overview" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="grid grid-cols-1 lg:grid-cols-5 gap-4 min-w-0">
+            <div className="lg:col-span-2 min-w-0 flex flex-col gap-4">
               <div className="glass rounded-2xl p-5 flex flex-col items-center justify-center text-center shadow-xl border-t-white/10">
                 <h3 className="text-sm font-bold text-muted uppercase tracking-wider mb-6">Overall Score</h3>
                 <div className="relative w-32 h-32 flex items-center justify-center mb-4 drop-shadow-xl">
-                  <svg className="w-full h-full transform -rotate-90">
+                  <svg viewBox="0 0 160 160" className="w-full h-full transform -rotate-90" role="img" aria-label={`Overall score: ${displayScore} out of 100`}>
                     <circle cx="80" cy="80" r="72" stroke="var(--color-borders)" strokeWidth="10" fill="none" />
                     <motion.circle 
                       cx="80" cy="80" r="72" 
@@ -179,7 +179,7 @@ export default function ResultsDashboard({ state, onReset, startTimeMs }: Result
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-2 sm:gap-4">
                 <StatCard icon={<AlertTriangle className={riskColor} />} label="Risk Level" value={riskLevel} />
                 <StatCard icon={<FileText className="text-primary" />} label="Findings" value={allFindings.length} />
                 <StatCard icon={<Clock className="text-muted" />} label="Time" value={`${reviewTimeSec}s`} />
@@ -412,11 +412,11 @@ export default function ResultsDashboard({ state, onReset, startTimeMs }: Result
 
 function StatCard({ icon, label, value }: { icon: React.ReactNode, label: string, value: string | number }) {
   return (
-    <div className="glass p-4 rounded-xl flex items-center gap-4 border border-border hover:border-white/10 transition-colors w-full h-full">
-      <div className="p-2.5 bg-secondary-background rounded-lg shadow-inner shrink-0">{icon}</div>
-      <div className="min-w-0">
-        <p className="text-[10px] text-muted uppercase tracking-widest font-bold mb-0.5 truncate">{label}</p>
-        <p className="text-lg font-bold text-white leading-none truncate">{value}</p>
+    <div className="glass p-3 sm:p-4 rounded-xl flex items-center gap-2 sm:gap-4 border border-border hover:border-white/10 transition-colors w-full min-w-0 h-full">
+      <div className="p-2 sm:p-2.5 bg-secondary-background rounded-lg shadow-inner shrink-0 [&>svg]:w-5 [&>svg]:h-5">{icon}</div>
+      <div className="min-w-0 flex-1">
+        <p className="text-[10px] sm:text-xs text-muted uppercase tracking-wide sm:tracking-widest font-bold mb-1 leading-tight whitespace-normal break-words">{label}</p>
+        <p className="text-base sm:text-lg font-bold text-white leading-tight whitespace-normal break-words">{value}</p>
       </div>
     </div>
   );
