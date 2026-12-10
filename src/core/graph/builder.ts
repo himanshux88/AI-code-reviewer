@@ -1,4 +1,5 @@
 import { StateGraph, START, END } from "@langchain/langgraph";
+import { isModelRateLimitError } from "../llm/client";
 import { GraphState, AgentState } from "./state";
 import { fetchDiffNode } from "./nodes/fetchDiffNode";
 import { classifyNode } from "./nodes/classifyNode";
@@ -26,6 +27,14 @@ function routeReviewers(state: AgentState): string[] {
 /**
  * Higher-order function to wrap a node and record its execution timeline metrics.
  */
+const REVIEW_NODES = new Set(["Security Review", "Logic Review", "Style Review"]);
+
+function isAbortError(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const err = error as { name?: string; message?: string };
+  return err.name === "AbortError" || /aborted/i.test(err.message ?? "");
+}
+
 function withTimeline(nodeName: string, nodeFn: (state: AgentState) => Promise<Partial<AgentState>>) {
   return async (state: AgentState): Promise<Partial<AgentState>> => {
     const start = Date.now();
@@ -45,6 +54,20 @@ function withTimeline(nodeName: string, nodeFn: (state: AgentState) => Promise<P
     } catch (error) {
       const end = Date.now();
       console.error(`[${nodeName}] Node failed after ${end - start}ms.`, error);
+      // A thrown reviewer cancels the other in-flight reviewers. Keep a rate
+      // limit on one node from aborting the rest of the graph.
+      if (REVIEW_NODES.has(nodeName) && (isModelRateLimitError(error) || isAbortError(error))) {
+        return {
+          findings: [],
+          timeline: [{
+            node: nodeName,
+            start,
+            end,
+            duration: end - start,
+            status: "Rate limited"
+          }]
+        };
+      }
       throw error;
     }
   };

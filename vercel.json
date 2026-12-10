@@ -7,7 +7,12 @@
     "backend": {
       "root": ".",
       "framework": "express",
-      "entrypoint": "src/server.ts"
+      "entrypoint": "src/server.ts",
+      "functions": {
+        "src/server.ts": {
+          "maxDuration": 60
+        }
+      }
     }
   },
   "rewrites": [

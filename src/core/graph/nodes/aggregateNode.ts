@@ -1,5 +1,5 @@
 import { AgentState } from "../state";
-import { llm } from "../../llm/client";
+import { isModelRateLimitError, llm } from "../../llm/client";
 
 /**
  * Node: Aggregate Findings
@@ -8,11 +8,34 @@ import { llm } from "../../llm/client";
  * Takes the massive array of findings and asks the LLM to write a 
  * friendly, cohesive Markdown summary for the pull request.
  */
+function rateLimitedReviewers(state: AgentState): string[] {
+  return state.timeline.filter((metric) => metric.status === "Rate limited").map((metric) => metric.node);
+}
+
+function summaryFromFindings(state: AgentState): string {
+  const limited = rateLimitedReviewers(state);
+  const limitedNote = limited.length
+    ? `\n\n${limited.join(", ")} did not finish because the free model pool was rate-limited. Run the review again in a minute for those sections.`
+    : "";
+
+  if (state.findings.length === 0) {
+    if (limited.length) {
+      return `The review could not reach a model. ${limited.join(", ")} hit an upstream rate limit on the free OpenRouter pool. Wait a minute and run the review again.`;
+    }
+    return "Looks good to me! No issues found.";
+  }
+
+  const lines = state.findings.map((finding) =>
+    `- **[${finding.reviewer}] ${finding.title}**${finding.file ? ` (\`${finding.file}\`)` : ""}\n  ${finding.suggestion}`
+  );
+  return `## Review findings\n\n${lines.join("\n\n")}${limitedNote}`;
+}
+
 export async function aggregateNode(state: AgentState): Promise<Partial<AgentState>> {
   console.log(`[aggregateNode] Aggregating ${state.findings.length} findings into a final summary...`);
 
   if (state.findings.length === 0) {
-    return { summary: "Looks good to me! No issues found." };
+    return { summary: summaryFromFindings(state) };
   }
 
   // Format the structured findings into a string to inject into the prompt
@@ -41,10 +64,18 @@ Follow these strict formatting rules:
   `;
 
   // We use standard invoke() here since we want a free-flowing markdown string, not structured JSON.
-  const result = await llm.invoke(prompt);
-
-  return { 
-    // The content is returned as a string or array, we force toString for safety
-    summary: result.content.toString() 
-  };
+  try {
+    const result = await llm.invoke(prompt);
+    const limited = rateLimitedReviewers(state);
+    const limitedNote = limited.length
+      ? `\n\n---\n_${limited.join(", ")} did not finish because the free model pool was rate-limited. Run the review again in a minute for those sections._`
+      : "";
+    return {
+      summary: result.content.toString() + limitedNote
+    };
+  } catch (error) {
+    if (!isModelRateLimitError(error)) throw error;
+    console.warn("[aggregateNode] Summary model was rate-limited. Returning findings directly.");
+    return { summary: summaryFromFindings(state) };
+  }
 }
