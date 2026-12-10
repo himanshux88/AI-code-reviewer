@@ -1,5 +1,6 @@
 import { AgentState } from "../state";
 import { llm } from "../../llm/client";
+import { parseFindingsResponse } from "../../llm/parseFindingsResponse";
 import { SECURITY_PROMPT } from "../../../prompts/security";
 
 /**
@@ -17,15 +18,7 @@ export async function securityReviewNode(state: AgentState): Promise<Partial<Age
 
   const result = await llm.invoke(prompt);
   
-  let parsedFindings = [];
-  try {
-    const text = result.content.toString();
-    console.log("[securityReviewNode] Raw LLM output:", text);
-    const jsonStr = text.replace(/```json/g, "").replace(/```/g, "").trim();
-    parsedFindings = JSON.parse(jsonStr);
-  } catch (e) {
-    console.error("[securityReviewNode] Failed to parse JSON, returning empty findings.", e);
-  }
+  const parsedFindings = parseFindingsResponse(result.content, "Security");
 
   // Tag each finding with the reviewer name before sending it to the global state
   const mappedFindings = parsedFindings.map((f: any) => ({
