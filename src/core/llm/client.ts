@@ -6,11 +6,15 @@ dotenv.config();
 
 /**
  * Simplified LLM Client for the LangGraph MVP.
- * 
- * Uses OpenRouter to avoid rate limits. Ensure process.env.OPENROUTER_API_KEY is set.
+ *
+ * Uses OpenRouter. OPENROUTER_API_KEY is required.
+ * tencent/hy3:free was removed; set OPENROUTER_MODEL to override.
+ * Paid drop-in for the old model: tencent/hy3
  */
+const modelName = process.env.OPENROUTER_MODEL || "google/gemma-4-26b-a4b-it:free";
+
 export const llm = new ChatOpenAI({
-  modelName: "tencent/hy3:free",
+  modelName,
   temperature: 0.1,
   apiKey: process.env.OPENROUTER_API_KEY,
   configuration: {
