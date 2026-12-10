@@ -31,12 +31,12 @@ export default function Hero({ onAnalyze }: HeroProps) {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center text-center space-y-10 py-16">
+    <div className="flex flex-col items-center justify-center text-center space-y-8 py-10">
       <div className="space-y-4">
-        <h1 className="text-5xl md:text-7xl font-semibold tracking-tight">
+        <h1 className="text-4xl md:text-6xl font-semibold tracking-tight">
           AI Code <span className="text-primary">Reviewer</span>
         </h1>
-        <p className="text-xl text-muted max-w-2xl mx-auto">
+        <p className="text-lg text-muted max-w-2xl mx-auto">
           Review any GitHub Pull Request in seconds using AI. <br />
           Powered by LangGraph.
         </p>
@@ -56,7 +56,7 @@ export default function Hero({ onAnalyze }: HeroProps) {
             type="submit"
             disabled={!valid}
             className={cn(
-              "px-8 py-4 rounded-xl font-medium flex items-center gap-2 transition-all duration-300",
+              "px-6 py-3 rounded-xl font-medium flex items-center gap-2 transition-all duration-300",
               valid 
                 ? "bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/25 cursor-pointer" 
                 : "bg-cards text-muted cursor-not-allowed"
@@ -72,7 +72,7 @@ export default function Hero({ onAnalyze }: HeroProps) {
         )}
       </form>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full pt-12">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 w-full pt-8">
         <FeatureCard icon={<ShieldCheck className="w-5 h-5 text-success" />} title="Security Review" />
         <FeatureCard icon={<Zap className="w-5 h-5 text-warning" />} title="Logic Review" />
         <FeatureCard icon={<Code2 className="w-5 h-5 text-primary" />} title="Style Review" />
@@ -84,7 +84,7 @@ export default function Hero({ onAnalyze }: HeroProps) {
 
 function FeatureCard({ icon, title }: { icon: React.ReactNode, title: string }) {
   return (
-    <div className="glass rounded-xl p-4 flex items-center justify-center gap-3 hover:bg-secondary-background/50 transition-colors">
+    <div className="glass rounded-xl p-3 flex items-center justify-center gap-2 hover:bg-secondary-background/50 transition-colors">
       {icon}
       <span className="text-sm font-medium">{title}</span>
     </div>
