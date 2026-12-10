@@ -11,7 +11,7 @@ export function parseFindingsResponse(content: unknown, reviewer: string): any[]
           return "";
         })
         .filter(Boolean)
-        .join("\\n")
+        .join("\n")
     : typeof content === "string"
       ? content
       : String(content ?? "");
@@ -37,7 +37,7 @@ export function parseFindingsResponse(content: unknown, reviewer: string): any[]
 
     if (inString) {
       if (escaped) escaped = false;
-      else if (char === "\\\\") escaped = true;
+      else if (char === "\\") escaped = true;
       else if (char === '"') inString = false;
       continue;
     }
