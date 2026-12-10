@@ -86,11 +86,31 @@ export default function FindingCard({ finding, prUrl }: FindingCardProps) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(finding)
         });
-        if (!res.ok) throw new Error("Failed to load explanation.");
-        const data = await res.json();
+        const responseText = await res.text();
+        let data: any = null;
+        try {
+          data = responseText ? JSON.parse(responseText) : null;
+        } catch {
+          data = null;
+        }
+
+        if (!res.ok) {
+          const serverMessage =
+            typeof data?.error === "string"
+              ? data.error
+              : typeof data?.message === "string"
+                ? data.message
+                : responseText || `Request failed with status ${res.status}`;
+          throw new Error(`Explanation failed (${res.status}): ${serverMessage}`);
+        }
+
+        if (!data || typeof data !== "object" || !data.problem || !data.impact || !data.improvedCode) {
+          throw new Error("The explanation service returned an incomplete response. Please try again.");
+        }
+
         setExplanation(data);
-      } catch (err: any) {
-        setError(err.message);
+      } catch (err: unknown) {
+        setError(err instanceof Error ? err.message : "Unable to load explanation. Please try again.");
       } finally {
         setIsLoading(false);
       }
@@ -181,9 +201,9 @@ export default function FindingCard({ finding, prUrl }: FindingCardProps) {
               )}
 
               {error && (
-                <div className="p-4 rounded-xl bg-danger/10 border border-danger/30 text-danger text-sm flex items-center gap-2">
-                  <AlertTriangle className="w-4 h-4" />
-                  {error}
+                <div className="p-4 rounded-xl bg-danger/10 border border-danger/30 text-danger text-sm flex items-start gap-2 min-w-0">
+                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <p className="min-w-0 break-words [overflow-wrap:anywhere]">{error}</p>
                 </div>
               )}
 
