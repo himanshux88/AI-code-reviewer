@@ -152,8 +152,8 @@ export default function ResultsDashboard({ state, onReset, startTimeMs }: Result
           </motion.div>
         )}
         {activeTab === "Overview" && (
-          <motion.div key="overview" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="grid grid-cols-1 lg:grid-cols-4 gap-4 min-w-0">
-            <div className="lg:col-span-1 min-w-0 flex flex-col gap-4">
+          <motion.div key="overview" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="grid grid-cols-1 lg:grid-cols-5 gap-4 min-w-0">
+            <div className="lg:col-span-2 min-w-0 flex flex-col gap-4">
               <div className="glass rounded-2xl p-5 flex flex-col items-center justify-center text-center shadow-xl border-t-white/10">
                 <h3 className="text-sm font-bold text-muted uppercase tracking-wider mb-6">Overall Score</h3>
                 <div className="relative w-32 h-32 flex items-center justify-center mb-4 drop-shadow-xl">
