@@ -1,5 +1,6 @@
 import { AgentState } from "../state";
 import { llm } from "../../llm/client";
+import { parseFindingsResponse } from "../../llm/parseFindingsResponse";
 import { LOGIC_PROMPT } from "../../../prompts/logic";
 
 /**
@@ -17,16 +18,7 @@ export async function logicReviewNode(state: AgentState): Promise<Partial<AgentS
 
   const result = await llm.invoke(prompt);
   
-  let parsedFindings = [];
-  try {
-    const text = result.content.toString();
-    console.log("[logicReviewNode] Raw LLM output:", text);
-    // Strip markdown blocks if they exist
-    const jsonStr = text.replace(/```json/g, "").replace(/```/g, "").trim();
-    parsedFindings = JSON.parse(jsonStr);
-  } catch (e) {
-    console.error("[logicReviewNode] Failed to parse JSON, returning empty findings.", e);
-  }
+  const parsedFindings = parseFindingsResponse(result.content, "Logic");
 
   const mappedFindings = parsedFindings.map((f: any) => ({
     ...f,

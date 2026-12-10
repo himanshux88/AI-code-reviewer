@@ -1,5 +1,6 @@
 import { AgentState } from "../state";
 import { llm } from "../../llm/client";
+import { parseFindingsResponse } from "../../llm/parseFindingsResponse";
 import { STYLE_PROMPT } from "../../../prompts/style";
 
 /**
@@ -17,15 +18,7 @@ export async function styleReviewNode(state: AgentState): Promise<Partial<AgentS
 
   const result = await llm.invoke(prompt);
   
-  let parsedFindings = [];
-  try {
-    const text = result.content.toString();
-    console.log("[styleReviewNode] Raw LLM output:", text);
-    const jsonStr = text.replace(/```json/g, "").replace(/```/g, "").trim();
-    parsedFindings = JSON.parse(jsonStr);
-  } catch (e) {
-    console.error("[styleReviewNode] Failed to parse JSON, returning empty findings.", e);
-  }
+  const parsedFindings = parseFindingsResponse(result.content, "Style");
 
   const mappedFindings = parsedFindings.map((f: any) => ({
     ...f,
