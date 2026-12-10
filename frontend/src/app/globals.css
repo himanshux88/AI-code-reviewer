@@ -20,7 +20,7 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-body {
+*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\nhtml, body {\n  max-width: 100%;\n  overflow-x: hidden;\n}\n\nbody {
   background-color: var(--color-background);
   color: var(--color-white);
   font-family: var(--font-sans);
