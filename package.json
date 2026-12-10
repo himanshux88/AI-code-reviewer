@@ -1,13 +1,13 @@
 {
   "name": "langgraph-ai-reviewer",
   "version": "1.0.0",
-  "description": "Production-ready LangGraph AI Code Reviewer",
+  "description": "Production-ready LangGraph AI Code Reviewer API",
   "main": "dist/server.js",
   "scripts": {
     "build": "tsc",
     "start": "node dist/server.js",
     "dev": "ts-node src/server.ts",
-    "serve": "npx tsx src/server.ts"
+    "serve": "ts-node src/server.ts"
   },
   "dependencies": {
     "@langchain/core": "^1.2.3",

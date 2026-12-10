@@ -1,12 +1,22 @@
 /**
- * Base URL for the Express API.
- * Local `next dev` talks to port 3001. On Vercel, `/api` is rewritten to the
- * backend service, so production requests stay on the same origin.
- * Set NEXT_PUBLIC_API_URL (no trailing slash) to point at a separately deployed API.
+ * Build an absolute URL for the separately deployed Express API.
+ *
+ * Set NEXT_PUBLIC_API_URL to the API origin in the frontend deployment.
+ * Local development defaults to the Express server on port 3001.
  */
 export function apiUrl(path: string): string {
-  const configured = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
-  if (configured) return `${configured}${path}`;
-  if (process.env.NODE_ENV === "production") return path;
-  return `http://localhost:3001${path}`;
+  const apiOrigin = process.env.NEXT_PUBLIC_API_URL?.trim().replace(/\/+$/, "");
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+
+  if (apiOrigin) {
+    return `${apiOrigin}${normalizedPath}`;
+  }
+
+  if (process.env.NODE_ENV !== "production") {
+    return `http://localhost:3001${normalizedPath}`;
+  }
+
+  throw new Error(
+    "NEXT_PUBLIC_API_URL is missing. Set it to your deployed backend URL in the frontend environment."
+  );
 }
