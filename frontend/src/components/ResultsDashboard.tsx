@@ -414,9 +414,9 @@ function StatCard({ icon, label, value }: { icon: React.ReactNode, label: string
   return (
     <div className="glass p-3 sm:p-4 rounded-xl flex items-center gap-2 sm:gap-4 border border-border hover:border-white/10 transition-colors w-full min-w-0 h-full">
       <div className="p-2 sm:p-2.5 bg-secondary-background rounded-lg shadow-inner shrink-0 [&>svg]:w-5 [&>svg]:h-5">{icon}</div>
-      <div className="min-w-0">
-        <p className="text-[10px] text-muted uppercase tracking-widest font-bold mb-0.5 truncate">{label}</p>
-        <p className="text-lg font-bold text-white leading-none truncate">{value}</p>
+      <div className="min-w-0 flex-1">
+        <p className="text-[10px] sm:text-xs text-muted uppercase tracking-wide sm:tracking-widest font-bold mb-1 leading-tight whitespace-normal break-words">{label}</p>
+        <p className="text-base sm:text-lg font-bold text-white leading-tight whitespace-normal break-words">{value}</p>
       </div>
     </div>
   );
