@@ -8,6 +8,7 @@ import ResultsDashboard from "@/components/ResultsDashboard";
 import FindingCard, { Finding } from "@/components/FindingCard";
 import { AnimatePresence, motion } from "framer-motion";
 import { Loader2, XCircle, X } from "lucide-react";
+import { apiUrl } from "@/lib/api";
 
 export type ExecutionState = "idle" | "running" | "completed" | "error";
 
@@ -67,8 +68,7 @@ export default function Home() {
     ));
 
     try {
-      const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
-      const response = await fetch(`${API_URL}/api/analyze`, {
+      const response = await fetch(apiUrl("/api/analyze"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ prUrl }),

@@ -89,6 +89,10 @@ app.post("/api/explain", async (req, res) => {
   }
 });
 
+// Vercel mounts this default export. app.listen keeps `npm run serve` working locally;
+// on Vercel the platform intercepts listen and routes requests into the same app.
+export default app;
+
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
   console.log(`Server listening on http://localhost:${PORT}`);

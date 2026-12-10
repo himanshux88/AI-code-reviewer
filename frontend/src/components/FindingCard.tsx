@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Code, Copy, ExternalLink, ShieldAlert, Zap, Wand2, FileCode2, AlertTriangle, Target, Bug, BookOpen, Activity, Loader2 } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { apiUrl } from "@/lib/api";
 
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -80,8 +81,7 @@ export default function FindingCard({ finding, prUrl }: FindingCardProps) {
       setIsLoading(true);
       setError(null);
       try {
-        const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
-        const res = await fetch(`${API_URL}/api/explain`, {
+        const res = await fetch(apiUrl("/api/explain"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(finding)
