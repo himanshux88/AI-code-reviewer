@@ -34,14 +34,14 @@ export default function LangGraphVisualizer({ nodes }: VisualizerProps) {
   };
 
   return (
-    <div className="glass rounded-2xl w-full min-h-[500px] flex relative overflow-hidden">
+    <div className="glass rounded-2xl w-full h-full min-h-0 min-w-0 flex relative overflow-hidden">
       
       {/* Graph Area */}
       <div className={cn(
-        "p-8 flex-1 flex flex-col items-center justify-center relative transition-all duration-500 overflow-x-auto",
+        "p-3 sm:p-4 flex-1 min-w-0 flex flex-col items-center justify-center relative transition-all duration-500 overflow-auto",
         selectedNode ? "lg:pr-[400px]" : ""
       )}>
-        <div className="flex flex-col lg:flex-row items-center justify-center min-w-max">
+        <div className="flex flex-col lg:flex-row items-center justify-center w-max min-w-full py-2">
           
           {/* Start Section */}
           <div className="flex flex-col lg:flex-row items-center">
@@ -139,7 +139,7 @@ export default function LangGraphVisualizer({ nodes }: VisualizerProps) {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="absolute top-0 right-0 h-full w-full max-w-[400px] border-l border-border bg-secondary-background/95 backdrop-blur-xl z-20 flex flex-col shadow-2xl"
+            className="absolute top-0 right-0 h-full w-full max-w-[360px] border-l border-border bg-secondary-background/95 backdrop-blur-xl z-20 flex flex-col shadow-2xl"
           >
             <div className="p-6 border-b border-border flex items-center justify-between">
               <h3 className="font-semibold text-lg">{selectedNode.name}</h3>
@@ -207,7 +207,7 @@ function GraphNode({ node, onClick }: { node: NodeStatus, onClick: () => void })
       initial={{ scale: 0.9, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       className={cn(
-        "relative px-5 py-3 rounded-xl border flex flex-col items-center justify-center gap-1 min-w-[120px] transition-all duration-300 shadow-sm cursor-pointer hover:border-primary/50 group",
+        "relative px-5 py-3 rounded-xl border flex flex-col items-center justify-center gap-1 min-w-[112px] transition-all duration-300 shadow-sm cursor-pointer hover:border-primary/50 group",
         isCompleted ? "bg-success/10 border-success/30 text-success shadow-success/20" :
         isRunning ? "bg-primary/10 border-primary/30 text-primary shadow-primary/20" :
         isError ? "bg-danger/10 border-danger/30 text-danger shadow-danger/20" :

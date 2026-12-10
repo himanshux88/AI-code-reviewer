@@ -112,23 +112,23 @@ export default function ResultsDashboard({ state, onReset, startTimeMs }: Result
   const hasDatabase = categories.some((c: string) => c.toLowerCase().includes("data") || c.toLowerCase().includes("sql"));
 
   return (
-    <div className="flex flex-col w-full h-full pb-32">
-      <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+    <div className="flex flex-col w-full min-w-0 h-full pb-16">
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between mb-5 gap-3 min-w-0">
         <div>
-          <h2 className="text-3xl font-bold flex items-center gap-3">
+          <h2 className="text-2xl font-bold flex items-center gap-2">
             <CheckCircle2 className="w-8 h-8 text-success" /> Review Complete
           </h2>
           <p className="text-muted mt-1">Detailed analysis of your pull request.</p>
         </div>
         
-        <div className="flex flex-col sm:flex-row items-center gap-4">
-          <div className="flex bg-cards rounded-xl p-1.5 border border-border">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 min-w-0">
+          <div className="flex flex-wrap bg-cards rounded-xl p-1 border border-border">
             {(["Overview", "Code Diff", "Routing", "Insights", "Timeline"] as const).map(tab => (
               <button 
                 key={tab}
                 onClick={() => setActiveTab(tab)}
                 className={cn(
-                  "px-4 py-2 text-sm font-semibold rounded-lg transition-all",
+                  "px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all",
                   activeTab === tab ? "bg-secondary-background text-white shadow-sm" : "text-muted hover:text-white"
                 )}
               >
@@ -152,11 +152,11 @@ export default function ResultsDashboard({ state, onReset, startTimeMs }: Result
           </motion.div>
         )}
         {activeTab === "Overview" && (
-          <motion.div key="overview" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-            <div className="lg:col-span-1 flex flex-col gap-6">
-              <div className="glass rounded-2xl p-8 flex flex-col items-center justify-center text-center shadow-xl border-t-white/10">
+          <motion.div key="overview" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="grid grid-cols-1 lg:grid-cols-4 gap-4 min-w-0">
+            <div className="lg:col-span-1 min-w-0 flex flex-col gap-4">
+              <div className="glass rounded-2xl p-5 flex flex-col items-center justify-center text-center shadow-xl border-t-white/10">
                 <h3 className="text-sm font-bold text-muted uppercase tracking-wider mb-6">Overall Score</h3>
-                <div className="relative w-40 h-40 flex items-center justify-center mb-6 drop-shadow-xl">
+                <div className="relative w-32 h-32 flex items-center justify-center mb-4 drop-shadow-xl">
                   <svg className="w-full h-full transform -rotate-90">
                     <circle cx="80" cy="80" r="72" stroke="var(--color-borders)" strokeWidth="10" fill="none" />
                     <motion.circle 
@@ -170,7 +170,7 @@ export default function ResultsDashboard({ state, onReset, startTimeMs }: Result
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-5xl font-bold tracking-tighter">{displayScore}</span>
+                    <span className="text-4xl font-bold tracking-tighter">{displayScore}</span>
                     <span className="text-sm text-muted font-medium mt-1">/ 100</span>
                   </div>
                 </div>
@@ -187,8 +187,8 @@ export default function ResultsDashboard({ state, onReset, startTimeMs }: Result
               </div>
             </div>
 
-            <div className="lg:col-span-3 space-y-6">
-              <div className="glass rounded-2xl p-8 shadow-xl border-t-white/10 relative overflow-hidden">
+            <div className="lg:col-span-3 min-w-0 space-y-4">
+              <div className="glass rounded-2xl p-5 shadow-xl border-t-white/10 relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
                 <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
                   <Code2 className="w-5 h-5 text-primary" /> AI Summary
@@ -204,12 +204,12 @@ export default function ResultsDashboard({ state, onReset, startTimeMs }: Result
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-12 mb-2">
-                <h3 className="text-xl font-bold flex items-center gap-2">
+              <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 mt-8 mb-2 min-w-0">
+                <h3 className="text-lg font-bold flex items-center gap-2">
                   Detailed Findings <span className="bg-white/10 text-muted px-2 py-0.5 rounded-full text-xs font-mono">{processedFindings.length}</span>
                 </h3>
                 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
                   <div className="flex bg-cards rounded-lg p-1 border border-border">
                     {["All", "Security", "Logic", "Style"].map(f => (
                       <button 
@@ -362,7 +362,7 @@ export default function ResultsDashboard({ state, onReset, startTimeMs }: Result
                 <h3 className="text-sm font-bold text-muted uppercase tracking-wider mb-2 self-start flex items-center gap-2">
                   <PieIcon className="w-4 h-4" /> Findings by Reviewer
                 </h3>
-                <div className="w-full h-64 flex items-center justify-center">
+                <div className="w-full min-w-0 h-56 flex items-center justify-center">
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                       <Pie data={pieData} dataKey="value" cx="50%" cy="50%" innerRadius={60} outerRadius={80} stroke="none" label={(entry) => entry.name}>
@@ -381,7 +381,7 @@ export default function ResultsDashboard({ state, onReset, startTimeMs }: Result
               <h3 className="text-sm font-bold text-muted uppercase tracking-wider mb-6 flex items-center gap-2">
                 <BarChart3 className="w-4 h-4" /> Findings Severity Distribution
               </h3>
-              <div className="w-full h-72">
+              <div className="w-full min-w-0 h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={barData} margin={{ top: 20, right: 30, left: -20, bottom: 5 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#27272A" vertical={false} />

@@ -195,7 +195,7 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen bg-background text-white flex flex-col items-center justify-center p-4">
+    <main className="min-h-screen w-full overflow-x-hidden bg-background text-white flex flex-col items-center justify-center p-3 sm:p-4">
       <AnimatePresence mode="wait">
         {executionState === "idle" && (
           <motion.div
@@ -214,10 +214,10 @@ export default function Home() {
             key="processing"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="w-full max-w-[1600px] flex flex-col gap-8 py-8 h-screen"
+            className="w-full max-w-[1440px] flex flex-col gap-5 py-4 min-h-screen"
           >
             <div className="flex flex-col items-center justify-center">
-              <h2 className="text-3xl font-semibold mb-2">Live Agent Workspace</h2>
+              <h2 className="text-2xl font-semibold mb-1">Live Agent Workspace</h2>
               <p className="text-muted flex items-center gap-2">
                 <Loader2 className="w-4 h-4 animate-spin text-primary" /> Orchestrating LangGraph analysis...
               </p>
@@ -226,15 +226,15 @@ export default function Home() {
             <div className="flex flex-col gap-6 flex-1 min-h-0 w-full">
               
               {/* Top Pane: Multi-Agent Graph (Full Width) */}
-              <div className="w-full h-[350px] shrink-0 glass rounded-3xl border border-border relative shadow-2xl bg-secondary-background/50 flex flex-col overflow-hidden">
+              <div className="w-full h-[300px] shrink-0 glass rounded-2xl border border-border relative shadow-2xl bg-secondary-background/50 flex flex-col overflow-hidden">
                 <LangGraphVisualizer nodes={nodes} />
               </div>
 
               {/* Bottom Pane: Live Findings Stream (Full Width) */}
-              <div className="w-full glass bg-cards/80 border border-border rounded-3xl p-6 flex flex-col shadow-2xl flex-1 min-h-[400px] relative overflow-hidden">
+              <div className="w-full min-w-0 glass bg-cards/80 border border-border rounded-2xl p-4 flex flex-col shadow-2xl flex-1 min-h-[400px] relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent animate-pulse" />
                 
-                <h3 className="text-xl font-bold flex items-center gap-3 mb-6 shrink-0">
+                <h3 className="text-lg font-bold flex items-center gap-3 mb-4 shrink-0">
                   Live Streaming Findings 
                   <span className="bg-primary/20 text-primary px-3 py-1 rounded-full text-sm font-mono flex items-center gap-2">
                     {liveFindings.length} <div className="w-2 h-2 rounded-full bg-primary animate-ping" />
@@ -275,7 +275,7 @@ export default function Home() {
             key="results"
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            className="w-full max-w-7xl pb-16"
+            className="w-full max-w-6xl pb-12 px-1"
           >
             <ResultsDashboard state={finalState} onReset={() => setExecutionState("idle")} startTimeMs={nodes[0]?.startTime || Date.now()} />
           </motion.div>

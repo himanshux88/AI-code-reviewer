@@ -102,13 +102,13 @@ export default function FindingCard({ finding, prUrl }: FindingCardProps) {
       layout
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="glass rounded-xl overflow-hidden border border-border hover:border-muted/30 transition-colors"
+      className="glass w-full min-w-0 rounded-xl overflow-hidden border border-border hover:border-muted/30 transition-colors"
     >
       <div 
-        className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 cursor-pointer select-none group"
+        className="w-full min-w-0 p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center gap-3 cursor-pointer select-none group"
         onClick={toggleExpand}
       >
-        <div className="flex items-center gap-3 w-full sm:w-auto shrink-0">
+        <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto lg:shrink-0">
           <div className={cn("px-2.5 py-1 rounded-md border text-xs font-semibold flex items-center gap-1.5 uppercase", revConfig.color)}>
             {revConfig.icon}
             {finding.reviewer}
@@ -119,10 +119,10 @@ export default function FindingCard({ finding, prUrl }: FindingCardProps) {
           </div>
         </div>
         
-        <div className="flex-1 min-w-0 flex flex-col gap-2">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <h4 className="font-semibold text-white">{finding.title}</h4>
+        <div className="flex-1 min-w-0 w-full flex flex-col gap-2">
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 min-w-0">
+            <div className="min-w-0 flex-1">
+              <h4 className="font-semibold text-white break-words [overflow-wrap:anywhere]">{finding.title}</h4>
               <div className="flex items-center gap-2 mt-1">
                 <FileCode2 className="w-3.5 h-3.5 text-muted" />
                 <p className="text-xs text-muted truncate font-mono">{finding.file || "Global"} {finding.line ? `:${finding.line}` : ""}</p>
@@ -165,7 +165,7 @@ export default function FindingCard({ finding, prUrl }: FindingCardProps) {
             exit={{ height: 0, opacity: 0 }}
             className="border-t border-border bg-secondary-background/50 overflow-hidden"
           >
-            <div className="p-5 sm:p-6 space-y-6">
+            <div className="min-w-0 p-4 sm:p-5 space-y-5">
               
               {/* Lazy Loaded Explanation Section */}
               {isLoading && (
@@ -196,13 +196,13 @@ export default function FindingCard({ finding, prUrl }: FindingCardProps) {
                       <h5 className="text-xs font-bold text-muted uppercase tracking-wider mb-2 flex items-center gap-2">
                         <AlertTriangle className="w-4 h-4 text-warning" /> Problem
                       </h5>
-                      <p className="text-sm text-white/90 leading-relaxed">{explanation.problem}</p>
+                      <p className="text-sm text-white/90 leading-relaxed break-words [overflow-wrap:anywhere]">{explanation.problem}</p>
                     </div>
                     <div className="bg-cards border border-border p-4 rounded-xl">
                       <h5 className="text-xs font-bold text-muted uppercase tracking-wider mb-2 flex items-center gap-2">
                         <Target className="w-4 h-4 text-danger" /> Potential Impact
                       </h5>
-                      <p className="text-sm text-white/90 leading-relaxed">{explanation.impact}</p>
+                      <p className="text-sm text-white/90 leading-relaxed break-words [overflow-wrap:anywhere]">{explanation.impact}</p>
                     </div>
                   </div>
 
@@ -212,7 +212,7 @@ export default function FindingCard({ finding, prUrl }: FindingCardProps) {
                       <h5 className="text-xs font-bold text-danger uppercase tracking-wider mb-2 flex items-center gap-2">
                         <Bug className="w-4 h-4" /> Example Exploit
                       </h5>
-                      <p className="text-sm text-white/80 font-mono whitespace-pre-wrap">{explanation.exampleExploit}</p>
+                      <p className="text-sm text-white/80 font-mono whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{explanation.exampleExploit}</p>
                     </div>
                   )}
 
@@ -221,7 +221,7 @@ export default function FindingCard({ finding, prUrl }: FindingCardProps) {
                     <h5 className="text-xs font-bold text-muted uppercase tracking-wider mb-2 flex items-center gap-2">
                       <Code className="w-4 h-4 text-primary" /> Suggested Fix
                     </h5>
-                    <pre className="text-sm text-white/90 overflow-x-auto p-2 bg-black/30 rounded font-mono border border-white/5">
+                    <pre className="max-w-full text-xs sm:text-sm text-white/90 overflow-x-auto whitespace-pre-wrap break-words p-2 bg-black/30 rounded font-mono border border-white/5">
                       {explanation.improvedCode}
                     </pre>
                   </div>
@@ -249,7 +249,7 @@ export default function FindingCard({ finding, prUrl }: FindingCardProps) {
               {!isLoading && !explanation && (
                 <div>
                   <h5 className="text-xs font-bold text-muted uppercase tracking-wider mb-3">Initial Suggestion</h5>
-                  <div className="bg-cards border border-border rounded-lg p-4 font-mono text-sm text-white/90 whitespace-pre-wrap leading-relaxed overflow-x-auto">
+                  <div className="max-w-full min-w-0 bg-cards border border-border rounded-lg p-3 sm:p-4 font-mono text-xs sm:text-sm text-white/90 whitespace-pre-wrap break-words [overflow-wrap:anywhere] leading-relaxed overflow-x-auto">
                     {finding.suggestion}
                   </div>
                 </div>
@@ -278,7 +278,7 @@ export default function FindingCard({ finding, prUrl }: FindingCardProps) {
               </div>
 
               {/* Teach Me: Confidence vs Severity vs Priority */}
-              <div className="mt-8 glass p-6 rounded-3xl border border-primary/30 relative overflow-hidden">
+              <div className="mt-6 glass p-4 sm:p-5 rounded-2xl border border-primary/30 relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl" />
                 <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                   <Wand2 className="w-5 h-5 text-primary" /> Teach Me: Metrics Explained
